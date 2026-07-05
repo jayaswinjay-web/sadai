@@ -1,0 +1,449 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  phone         String?
+  password      String
+  avatar        String?
+  role          String   @default("user")
+  status        String   @default("active")
+  verified      Boolean  @default(false)
+  referralCode  String   @unique
+  referralId    String   @unique
+  totalReferrals Int     @default(0)
+  totalEarnings Float    @default(0)
+  walletBalance Float    @default(500)
+  rewardPoints  Int      @default(250)
+  membership    String   @default("Silver")
+  referredBy    String?
+  createdAt     DateTime @default(now())
+  lastLoginAt   DateTime?
+  twoFactorEnabled Boolean @default(false)
+  gender        String?
+  dob           DateTime?
+
+  referralsGiven   Referral[]  @relation("Referrer")
+  referralsReceived Referral[] @relation("Referee")
+  transactions     WalletTransaction[]
+  redemptions      RewardRedemption[]
+  loanApplications LoanApplication[]
+  insuranceApplications InsuranceApplication[]
+  propertyEnquiries PropertyEnquiry[]
+  legalRequests    LegalRequest[]
+  notifications    Notification[]
+  documents        Document[]
+  supportTickets   SupportTicket[]
+  appointments     Appointment[]
+  userAchievements UserAchievement[]
+  activityLogs     ActivityLog[]
+}
+
+model Referral {
+  id           String   @id @default(uuid())
+  code         String   @unique
+  referrerId   String
+  referrerName String
+  refereeName  String?
+  refereeEmail String?
+  refereePhone String?
+  status       String   @default("pending")
+  rewardAmount Float    @default(0)
+  campaignId   String?
+  createdAt    DateTime @default(now())
+
+  referrer User @relation("Referrer", fields: [referrerId], references: [id])
+  referee  User? @relation("Referee", fields: [refereeId], references: [id])
+  refereeId String?
+}
+
+model WalletTransaction {
+  id          String   @id @default(uuid())
+  userId      String
+  type        String
+  category    String
+  amount      Float
+  balance     Float
+  description String?
+  referenceId String?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Reward {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  category    String
+  points      Int
+  price       Float?
+  image       String?
+  stock       Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model RewardRedemption {
+  id          String   @id @default(uuid())
+  userId      String
+  userName    String
+  productId   String
+  productName String
+  points      Int
+  status      String   @default("pending")
+  address     String?
+  notes       String?
+  deliveredAt DateTime?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model LoanProduct {
+  id            String @id @default(uuid())
+  name          String
+  description   String?
+  interestRate  Float
+  maxAmount     Float
+  minAmount     Float
+  maxTenure     Int
+  processingFee Float  @default(0)
+  active        Boolean @default(true)
+}
+
+model LoanApplication {
+  id          String   @id @default(uuid())
+  userId      String
+  userName    String
+  productId   String
+  productName String
+  amount      Float
+  tenure      Int
+  purpose     String?
+  status      String   @default("draft")
+  remarks     String?
+  approvedAt  DateTime?
+  disbursedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model InsuranceProduct {
+  id          String @id @default(uuid())
+  name        String
+  description String?
+  category    String
+  premium     Float
+  coverage    Float
+  tenure      Int
+  active      Boolean @default(true)
+}
+
+model InsuranceApplication {
+  id          String   @id @default(uuid())
+  userId      String
+  userName    String
+  productId   String
+  productName String
+  premium     Float
+  coverage    Float
+  status      String   @default("draft")
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Property {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  category    String
+  type        String
+  status      String   @default("active")
+  price       Float
+  area        Float
+  bedrooms    Int?
+  bathrooms   Int?
+  location    String
+  city        String
+  state       String
+  images      String   @default("[]")
+  amenities   String   @default("[]")
+  features    String   @default("[]")
+  createdAt   DateTime @default(now())
+}
+
+model PropertyEnquiry {
+  id         String   @id @default(uuid())
+  propertyId String
+  name       String
+  email      String
+  phone      String?
+  message    String?
+  createdAt  DateTime @default(now())
+
+  user   User?  @relation(fields: [userId], references: [id])
+  userId String?
+}
+
+model LegalService {
+  id          String @id @default(uuid())
+  name        String
+  description String?
+  category    String
+  fee         Float?
+  active      Boolean @default(true)
+}
+
+model LegalRequest {
+  id          String   @id @default(uuid())
+  userId      String
+  userName    String
+  serviceName String?
+  title       String
+  description String?
+  status      String   @default("open")
+  priority    String   @default("medium")
+  remarks     String?
+  assignedTo  String?
+  resolvedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("info")
+  read      Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Document {
+  id         String    @id @default(uuid())
+  userId     String
+  name       String
+  type       String
+  fileUrl    String
+  verified   Boolean   @default(false)
+  verifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model SupportTicket {
+  id        String   @id @default(uuid())
+  userId    String
+  subject   String
+  message   String
+  status    String   @default("open")
+  priority  String   @default("medium")
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Appointment {
+  id          String   @id @default(uuid())
+  userId      String
+  title       String
+  date        DateTime
+  duration    Int      @default(30)
+  status      String   @default("scheduled")
+  type        String   @default("phone")
+  meetingLink String?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Achievement {
+  id          String @id @default(uuid())
+  name        String
+  description String?
+  icon        String
+  category    String
+  points      Int
+  requirement Int
+
+  userAchievements UserAchievement[]
+}
+
+model UserAchievement {
+  userId        String
+  achievementId String
+  progress      Int      @default(0)
+  unlocked      Boolean  @default(false)
+  unlockedAt    DateTime?
+
+  user        User        @relation(fields: [userId], references: [id])
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+
+  @@id([userId, achievementId])
+}
+
+model DailyReward {
+  id      String  @id @default(uuid())
+  day     Int
+  points  Int
+  bonus   Boolean @default(false)
+  claimed Boolean @default(false)
+}
+
+model SpinWheelPrize {
+  id          String  @id @default(uuid())
+  label       String
+  points      Int
+  color       String
+  probability Float
+}
+
+model ReferralCampaign {
+  id               String   @id @default(uuid())
+  name             String
+  description      String?
+  rewardMultiplier Float    @default(1)
+  target           Int      @default(0)
+  achieved         Int      @default(0)
+  active           Boolean  @default(true)
+  startDate        DateTime
+  endDate          DateTime
+}
+
+model Announcement {
+  id        String   @id @default(uuid())
+  title     String
+  message   String
+  type      String   @default("info")
+  active    Boolean  @default(true)
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model Banner {
+  id        String  @id @default(uuid())
+  title     String?
+  subtitle  String?
+  image     String
+  link      String?
+  position  String
+  active    Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+model FAQ {
+  id       String @id @default(uuid())
+  question String
+  answer   String
+  category String
+}
+
+model Testimonial {
+  id      String  @id @default(uuid())
+  name    String
+  role    String?
+  company String?
+  content String
+  avatar  String?
+  rating  Int     @default(5)
+}
+
+model Offer {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  code        String?
+  discount    Float?
+  active      Boolean  @default(true)
+  endDate     DateTime
+}
+
+model Blog {
+  id        String   @id @default(uuid())
+  title     String
+  slug      String   @unique
+  excerpt   String?
+  content   String
+  image     String?
+  author    String?
+  tags      String   @default("[]")
+  published Boolean  @default(false)
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Service {
+  id          String @id @default(uuid())
+  title       String
+  description String
+  icon        String
+  href        String
+  color       String
+  features    String @default("[]")
+  sortOrder   Int    @default(0)
+}
+
+model ActivityLog {
+  id         String   @id @default(uuid())
+  userId     String
+  userName   String
+  userAvatar String?
+  action     String
+  entity     String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Setting {
+  id    String @id @default(uuid())
+  key   String @unique
+  value String
+  group String @default("general")
+}
+
+model ReferralReward {
+  id        String   @id @default(uuid())
+  refId     String
+  amount    Float
+  createdAt DateTime @default(now())
+}
+
+model ContactSubmission {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model ReferralFormSubmission {
+  id             String   @id @default(uuid())
+  yourName       String
+  yourPhone      String
+  referralName   String
+  referralPhone  String
+  product        String
+  referralId     String   @unique
+  createdAt      DateTime @default(now())
+}

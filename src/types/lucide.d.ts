@@ -1,0 +1,36 @@
+declare module "lucide-react" {
+  import { FC, SVGProps } from "react";
+  export type Icon = FC<SVGProps<SVGSVGElement>>;
+  export const Activity: Icon; export const AlertCircle: Icon; export const AlertTriangle: Icon; export const ArrowLeft: Icon;
+  export const ArrowRight: Icon; export const ArrowUp: Icon; export const ArrowUpRight: Icon; export const Award: Icon;
+  export const BadgeIndianRupee: Icon; export const Banknote: Icon; export const BarChart3: Icon; export const Bath: Icon;
+  export const Bed: Icon; export const Bell: Icon; export const BookOpen: Icon; export const Briefcase: Icon;
+  export const Building2: Icon; export const Calculator: Icon; export const Calendar: Icon; export const CalendarDays: Icon;
+  export const Car: Icon; export const Check: Icon; export const CheckCheck: Icon; export const CheckCircle: Icon;
+  export const CheckCircle2: Icon; export const ChevronDown: Icon; export const ChevronLeft: Icon; export const ChevronRight: Icon;
+  export const ChevronUp: Icon; export const Chrome: Icon; export const Clock: Icon; export const Coffee: Icon;
+  export const Copy: Icon; export const Download: Icon; export const Edit3: Icon; export const ExternalLink: Icon;
+  export const Eye: Icon; export const EyeOff: Icon; export const Facebook: Icon; export const FileText: Icon;
+  export const Filter: Icon; export const Flame: Icon; export const Gavel: Icon; export const Gift: Icon;
+  export const Github: Icon; export const Globe: Icon; export const Google: Icon; export const Heart: Icon;
+  export const HelpCircle: Icon; export const History: Icon; export const Home: Icon; export const Image: Icon;
+  export const ImageIcon: Icon; export const IndianRupee: Icon; export const Info: Icon; export const Instagram: Icon;
+  export const Key: Icon;   export const Landmark: Icon; export const Laptop: Icon; export const LayoutDashboard: Icon;
+  export const Link: Icon; export const Link2: Icon; export const Linkedin: Icon; export const List: Icon; export const Loader2: Icon;
+  export const Lock: Icon; export const LogIn: Icon; export const LogOut: Icon; export const Mail: Icon;
+  export const MapPin: Icon; export const Maximize2: Icon; export const Medal: Icon; export const Megaphone: Icon;
+  export const Menu: Icon; export const MessageCircle: Icon; export const MessageSquare: Icon; export const Minus: Icon;
+  export const Monitor: Icon; export const Moon: Icon; export const MoreHorizontal: Icon; export const PenTool: Icon;
+  export const Percent: Icon; export const Phone: Icon;   export const Plane: Icon; export const Play: Icon; export const PlayCircle: Icon;
+  export const Plus: Icon; export const QrCode: Icon; export const RefreshCw: Icon; export const RotateCcw: Icon;
+  export const Save: Icon; export const Scale: Icon; export const Search: Icon; export const Send: Icon;
+  export const SendHorizonal: Icon; export const Settings: Icon; export const Settings2: Icon; export const Share2: Icon;
+  export const Shield: Icon; export const ShieldCheck: Icon; export const ShieldOff: Icon; export const Shirt: Icon;
+  export const ShoppingCart: Icon; export const Shuffle: Icon; export const SlidersHorizontal: Icon; export const Smartphone: Icon;
+  export const Sparkles: Icon; export const Star: Icon; export const Sun: Icon; export const Target: Icon;
+  export const Ticket: Icon; export const Trash2: Icon; export const TrendingDown: Icon; export const TrendingUp: Icon;
+  export const Trophy: Icon; export const Truck: Icon; export const Twitter: Icon; export const Upload: Icon;
+  export const User: Icon; export const UserCheck: Icon; export const UserPlus: Icon; export const UserX: Icon;
+  export const Users: Icon; export const Wallet: Icon; export const X: Icon; export const XCircle: Icon;
+  export const XSquare: Icon; export const Youtube: Icon; export const Zap: Icon;
+}

@@ -1,0 +1,9 @@
+.next
+node_modules
+dist
+*.local
+.eslintcache
+
+/src/generated/prisma
+
+.vercel
